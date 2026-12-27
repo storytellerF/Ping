@@ -6,6 +6,9 @@ before publishing. The build job restores the keystore, signs the APK, and saves
 `ping-apk` Actions artifact. The upload job attaches the APK to the published release and replaces
 any same-named asset on reruns.
 
+Pull requests and pushes to `main` run debug unit tests. Only pushes to `main` save the Gradle cache.
+Release builds start from the tag without restoring or saving Actions caches.
+
 Pushes to `main` build the Alpha APK and upload it as an Actions artifact. The Alpha APK
 is signed when the signing secrets are configured. If the signing key is absent, the Alpha
 artifact is unsigned and must be signed before installation.
