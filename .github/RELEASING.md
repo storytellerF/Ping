@@ -7,7 +7,7 @@ before publishing. The build job restores the keystore, signs the APK, and saves
 any same-named asset on reruns.
 
 Pull requests and pushes to `main` run debug unit tests. Only pushes to `main` save the Gradle cache.
-Release builds start from the tag without restoring or saving Actions caches.
+Release builds start from the tag and may restore Gradle caches without saving them.
 
 Pushes to `main` build the Alpha APK and upload it as an Actions artifact. The Alpha APK
 is signed when the signing secrets are configured. If the signing key is absent, the Alpha

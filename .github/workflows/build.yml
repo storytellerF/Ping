@@ -2,11 +2,6 @@ name: Build packages
 
 on:
   workflow_call:
-    inputs:
-      use-cache:
-        description: Allow dependency caches for this build
-        type: boolean
-        default: false
     secrets:
       ALIAS:
         required: false
@@ -31,7 +26,7 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: ${{ inputs.use-cache && 'gradle' || '' }}
+          cache: gradle
           cache-read-only: ${{ github.event_name != 'push' || github.ref != 'refs/heads/main' }}
 
       - name: Restore signing key
